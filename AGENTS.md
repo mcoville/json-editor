@@ -16,8 +16,11 @@ A Windows-native JSON editor: C# / .NET 10 / WPF. Three projects:
 dotnet build                                  # from repo root
 dotnet test                                   # 70 tests; keep them green
 dotnet run --project src/JsonEditor/JsonEditor.App -- <file.json>
-publish-singlefile.cmd                    # self-contained exe (repo root)
+publish-singlefile.cmd                         # self-contained exe (repo root)
+"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\JsonEditor.iss   # Windows installer
 ```
+
+Installer notes: run `publish-singlefile.cmd` first (the .iss packages its output). `MyAppVersion` in `installer\JsonEditor.iss` must stay in sync with `<Version>` in `JsonEditor.App.csproj`. Installer output goes to `installer\output\` (gitignored).
 
 Note: piping `dotnet build` through `tail`/`grep` can hide failures — always grep for `error` explicitly and check the exit status.
 

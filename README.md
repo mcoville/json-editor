@@ -50,6 +50,16 @@ publish-singlefile.cmd
 
 Output: `src\JsonEditor\JsonEditor.App\bin\Release\net10.0-windows\win-x64\publish\JsonEditor.exe` (~65 MB, no .NET runtime required on the target machine).
 
+### Build the Windows installer
+
+Requires [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup`). Run the publish step first, then:
+
+```cmd
+"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\JsonEditor.iss
+```
+
+Output: `installer\output\JsonEditor-Setup-<version>.exe` — a per-user installer (no admin rights) with Start Menu shortcuts, optional desktop icon, and a standard uninstaller. Keep `MyAppVersion` in `installer\JsonEditor.iss` in sync with `<Version>` in `JsonEditor.App.csproj`.
+
 ### Samples
 
 `samples/sample.json` (with `samples/sample.schema.json`) demonstrates the editor, including automatic schema pickup.
@@ -116,6 +126,8 @@ JsonEditor.sln
 ├── tests/JsonEditor.Core.Tests/    # xUnit tests (serialization fidelity,
 │                                   #   validation, undo/merge, schema, large files)
 ├── samples/                        # sample document + schema
+├── installer/
+│   └── JsonEditor.iss              # Inno Setup script (output/ is gitignored)
 ├── publish-singlefile.cmd
 └── .github/workflows/ci.yml
 ```

@@ -3,6 +3,7 @@ bin/
 obj/
 artifacts/
 publish/
+installer/output/
 
 # Visual Studio / Rider / VS Code
 .vs/
