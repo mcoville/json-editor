@@ -4,6 +4,17 @@ A Windows-native JSON reader and editor built with C# / .NET 10 and WPF. Open, i
 
 [![CI](https://github.com/mcoville/json-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/mcoville/json-editor/actions/workflows/ci.yml)
 
+## Download
+
+Get the latest release: **[JSON Editor releases](https://github.com/mcoville/json-editor/releases/latest)**
+
+| Asset | Description |
+|---|---|
+| `JsonEditor-Setup-<version>.exe` | Per-user installer (no admin rights). Start Menu/desktop shortcuts, uninstaller, and automatic `.json` file association. |
+| `JsonEditor.exe` | Portable self-contained single-file executable — no .NET runtime required. |
+
+Requires Windows 10/11 x64. To build from source instead, see below.
+
 ## Features
 
 - **Tree view** — syntax-colored, fully editable JSON tree (keys, strings, numbers, booleans, nulls, containers) with inline editing, add/delete/move of nodes
