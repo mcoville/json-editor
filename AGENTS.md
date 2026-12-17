@@ -24,6 +24,29 @@ Installer notes: run `publish-singlefile.cmd` first (the .iss packages its outpu
 
 Note: piping `dotnet build` through `tail`/`grep` can hide failures — always grep for `error` explicitly and check the exit status.
 
+## Release procedure
+
+Full flow for cutting a release (done for v1.0.0; follow the same order):
+
+1. **Bump the version in both places** (they must match):
+   - `<Version>`, `<FileVersion>`, `<AssemblyVersion>` in `src/JsonEditor/JsonEditor.App/JsonEditor.App.csproj`
+   - `MyAppVersion` in `installer/JsonEditor.iss` (drives the setup filename)
+2. **Keep the repo green and pushed**: `dotnet test` (all passing), commit, `git push`.
+3. **Publish the portable exe**: `publish-singlefile.cmd` → `src/JsonEditor/JsonEditor.App/bin/Release/net10.0-windows/win-x64/publish/JsonEditor.exe`. Verify `VersionInfo.FileVersion` matches the new version.
+4. **Build the installer**: `"%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\JsonEditor.iss` → `installer/output/JsonEditor-Setup-<version>.exe`. **Build it after step 3** — the installer packages whatever exe is in the publish folder at compile time.
+5. **Checksum both assets**: `sha256sum` on the setup exe and the portable exe; include the hashes in the release notes.
+6. **Create the GitHub release** (requires `gh` authenticated as the repo owner):
+   ```powershell
+   gh release create vX.Y.Z `
+     installer/output/JsonEditor-Setup-X.Y.Z.exe `
+     src/JsonEditor/JsonEditor.App/bin/Release/net10.0-windows/win-x64/publish/JsonEditor.exe `
+     --title "JSON Editor vX.Y.Z" --notes-file <notes.md> --target master
+   ```
+   `gh release create` pushes the tag automatically.
+7. **Update the README** download section if the asset names changed, then commit + push.
+
+Release notes should cover: highlights, install table (installer vs portable), OS requirements, SHA-256 checksums, and the source commit the binaries were built from.
+
 ## Non-negotiable invariants
 
 These were hard-won; do not regress them:
