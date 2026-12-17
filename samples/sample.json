@@ -1,0 +1,17 @@
+{
+  "name": "sample",
+  "version": 2,
+  "ratio": 1.0,
+  "active": true,
+  "notes": null,
+  "tags": ["alpha", "beta"],
+  "nested": {
+    "deep": {
+      "deeper": "value"
+    }
+  },
+  "items": [
+    { "id": 1, "label": "first" },
+    { "id": 2, "label": "second" }
+  ]
+}

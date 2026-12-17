@@ -1,0 +1,42 @@
+{
+  "$comment": "Schema for sample.json — demonstrates the sibling <name>.schema.json convention. Open samples/sample.json in the editor and this schema is picked up automatically.",
+  "type": "object",
+  "required": ["name", "version"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "ratio": { "type": "number" },
+    "active": { "type": "boolean" },
+    "notes": { "type": ["string", "null"] },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "nested": {
+      "type": "object",
+      "properties": {
+        "deep": {
+          "type": "object",
+          "required": ["deeper"],
+          "properties": {
+            "deeper": { "type": "string" }
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "integer" },
+          "label": { "type": "string" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

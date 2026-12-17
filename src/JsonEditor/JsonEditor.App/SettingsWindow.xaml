@@ -1,0 +1,47 @@
+<Window x:Class="JsonEditor.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Foreground="{DynamicResource ForegroundBrush}">
+    <Grid Margin="20" MinWidth="320">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Font size:"
+                   VerticalAlignment="Center" Margin="0,0,12,0"/>
+        <ComboBox x:Name="FontSizeBox" Grid.Row="0" Grid.Column="1"
+                  Width="120" Margin="0,4"
+                  VerticalContentAlignment="Center"
+                  Style="{StaticResource ThemedComboBox}"
+                  ItemContainerStyle="{StaticResource ThemedComboBoxItem}"
+                  Background="{DynamicResource ControlBackgroundBrush}"
+                  Foreground="{DynamicResource ForegroundBrush}"
+                  BorderBrush="{DynamicResource BorderBrush}"
+                  SelectionChanged="OnFontSizeChanged"/>
+
+        <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                   Text="Applies to the tree and text views."
+                   Margin="0,8,0,0"
+                   Foreground="{DynamicResource SubtleForegroundBrush}"
+                   FontSize="12"/>
+
+        <Button Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right"
+                Margin="0,16,0,0" Padding="20,5"
+                Style="{StaticResource AccentButtonStyle}"
+                Content="Close"
+                IsDefault="True"
+                Click="OnCloseClick"/>
+    </Grid>
+</Window>

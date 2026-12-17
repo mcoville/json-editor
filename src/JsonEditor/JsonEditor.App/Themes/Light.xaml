@@ -1,0 +1,41 @@
+<!-- Light theme. Same brush keys as Dark.xaml so views are theme-agnostic. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Window / surfaces -->
+  <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#F3F3F3"/>
+  <SolidColorBrush x:Key="TreeBackgroundBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="BorderBrush" Color="#D4D4D4"/>
+  <SolidColorBrush x:Key="SeparatorBrush" Color="#E0E0E0"/>
+
+  <!-- Text -->
+  <SolidColorBrush x:Key="ForegroundBrush" Color="#1F1F1F"/>
+  <SolidColorBrush x:Key="SubtleForegroundBrush" Color="#616161"/>
+
+  <!-- Accent -->
+  <SolidColorBrush x:Key="AccentBrush" Color="#005FB8"/>
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="#0067C4"/>
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="#004E97"/>
+  <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFF"/>
+
+  <!-- Controls -->
+  <SolidColorBrush x:Key="ControlBackgroundBrush" Color="#FFFFFF"/>
+  <SolidColorBrush x:Key="ControlHoverBrush" Color="#E8E8E8"/>
+  <SolidColorBrush x:Key="ControlPressedBrush" Color="#DEDEDE"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#C42B1C"/>
+  <SolidColorBrush x:Key="DangerHoverBrush" Color="#B02A1E"/>
+
+  <!-- Tree view states -->
+  <SolidColorBrush x:Key="TreeHoverBrush" Color="#F0F0F0"/>
+  <SolidColorBrush x:Key="TreeSelectedBrush" Color="#CDE4F7"/>
+  <SolidColorBrush x:Key="TreeSelectedForegroundBrush" Color="#1F1F1F"/>
+
+  <!-- JSON syntax colors (Light) -->
+  <SolidColorBrush x:Key="JsonKeyBrush" Color="#001080"/>
+  <SolidColorBrush x:Key="JsonStringBrush" Color="#A31515"/>
+  <SolidColorBrush x:Key="JsonNumberBrush" Color="#098658"/>
+  <SolidColorBrush x:Key="JsonBooleanBrush" Color="#0000FF"/>
+  <SolidColorBrush x:Key="JsonNullBrush" Color="#808080"/>
+  <SolidColorBrush x:Key="JsonContainerBrush" Color="#7A7500"/>
+</ResourceDictionary>
