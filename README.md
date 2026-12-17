@@ -58,7 +58,7 @@ Requires [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSo
 "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" installer\JsonEditor.iss
 ```
 
-Output: `installer\output\JsonEditor-Setup-<version>.exe` — a per-user installer (no admin rights) with Start Menu shortcuts, optional desktop icon, and a standard uninstaller. Keep `MyAppVersion` in `installer\JsonEditor.iss` in sync with `<Version>` in `JsonEditor.App.csproj`.
+Output: `installer\output\JsonEditor-Setup-<version>.exe` — a per-user installer (no admin rights) with Start Menu shortcuts, optional desktop icon, and a standard uninstaller. It also registers a `JSONEditor.json` ProgId (user-level, so JSON Editor appears in "Open with" lists) and claims the `.json` default when none is set; a default you choose later via Windows Settings is never overwritten. Keep `MyAppVersion` in `installer\JsonEditor.iss` in sync with `<Version>` in `JsonEditor.App.csproj`.
 
 ### Samples
 

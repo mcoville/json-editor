@@ -59,3 +59,40 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
+[Registry]
+; User-level registration so JSON Editor appears as a JSON handler and in
+; "Open with" lists. No admin rights needed; all entries are user-scoped.
+Root: HKCU; Subkey: "Software\Classes\JSONEditor.json"; ValueType: string; ValueName: ""; ValueData: "JSON file"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\JSONEditor.json"; ValueType: string; ValueName: "DefaultIcon"; ValueData: "{app}\{#MyAppExeName},0"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\JSONEditor.json\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\.json\OpenWithProgids"; ValueType: string; ValueName: "JSONEditor.json"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKCU; Subkey: "Software\Classes\Applications\{#MyAppExeName}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "JSON Editor"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\Applications\{#MyAppExeName}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey
+
+[Code]
+// Claim the .json default only when none is set, and release it on uninstall
+// if (and only if) it still points at us. A user's explicit choice made via
+// Windows Settings lives in FileExts\.json\UserChoice, which we never touch.
+procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Existing: string;
+begin
+  if CurStep = ssInstall then
+  begin
+    if not RegQueryStringValue(HKCU, 'Software\Classes\.json', '', Existing) then
+      RegWriteStringValue(HKCU, 'Software\Classes\.json', '', 'JSONEditor.json');
+  end;
+end;
+
+procedure CurUninstallStepChanged(CurStep: TUninstallStep);
+var
+  Existing: string;
+begin
+  if CurStep = usUninstall then
+  begin
+    if RegQueryStringValue(HKCU, 'Software\Classes\.json', '', Existing) then
+      if CompareText(Existing, 'JSONEditor.json') = 0 then
+        RegDeleteValue(HKCU, 'Software\Classes\.json', '');
+  end;
+end;
+
